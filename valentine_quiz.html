@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Quiz Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        color: #b30000;
+        margin-top: 30px;
+    }
+
+    #quiz-box {
+        background: white;
+        width: 60%;
+        margin: auto;
+        margin-top: 50px;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #question {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 18px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .yes {
+        background: #ff3366;
+        color: white;
+    }
+
+    .no {
+        background: #999;
+        color: white;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+
+    #result {
+        font-size: 26px;
+        color: #800000;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>💘 Valentine Quiz Game 💘</h1>
+
+<div id="quiz-box">
+    <div id="question">Ready for a love quiz? 💖</div>
+    <button class="yes" onclick="answerYes()">Yes</button>
+    <button class="no" onclick="answerNo()">No</button>
+    <div id="result"></div>
+</div>
+
+<script>
+let questions = [
+    "Do you believe in love at first sight? 💕",
+    "Is our love special to you? 💖",
+    "Will you always be my Valentine? 🌹",
+    "Do I make you smile every day? 😊",
+    "Can I keep you forever? 💍"
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = questions[currentQuestion];
+}
+
+function answerYes() {
+    score++;
+    nextQuestion();
+}
+
+function answerNo() {
+    nextQuestion();
+}
+
+function nextQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz-box").innerHTML =
+        "<h2>💖 Quiz Finished 💖</h2>" +
+        "<p>You said YES to " + score + " out of " + questions.length + " questions 💕</p>" +
+        "<h3>Will you be my Valentine forever? ❤️</h3>" +
+        "<h1>💘 I Love You 💘</h1>";
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
